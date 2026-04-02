@@ -1,0 +1,34 @@
+[
+  {
+    "content": "Phase 1: Build backend API endpoints (POST /api/waitlist/relocator & /api/waitlist/provider)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 1: Test backend endpoints with curl",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Get design guidelines from design agent",
+    "status": "in_progress"
+  },
+  {
+    "content": "Phase 2: Build full 11-section landing page frontend",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Implement all CSS animations & glass effects",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Connect forms to backend API",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: All user stories covered in Development and testing",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: End to End Testing using Testing Agent",
+    "status": "pending"
+  }
+]
