@@ -1,34 +1,34 @@
 [
   {
-    "content": "Phase 1: Build backend API endpoints (POST /api/waitlist/relocator & /api/waitlist/provider)",
+    "content": "Install three.js dependency",
     "status": "completed"
   },
   {
-    "content": "Phase 1: Test backend endpoints with curl",
+    "content": "Create Three.js Globe component with arcs, city markers, labels, mouse tilt",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Get design guidelines from design agent",
+    "content": "Update Hero section to integrate Globe (right half desktop, behind on mobile)",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Build full 11-section landing page frontend",
+    "content": "Typography overhaul: Playfair Display + DM Sans, remove Instrument Serif + Barlow",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Implement all CSS animations & glass effects",
+    "content": "Remove AI tells: no gradient text, no emoji badges, white + #4488ff only, py-40, blur max 8px",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Connect forms to backend API",
+    "content": "Update all section components with new typography and style rules",
     "status": "completed"
   },
   {
-    "content": "Phase 2: All user stories covered in Development and testing",
+    "content": "Verify compilation and visual result",
     "status": "completed"
   },
   {
-    "content": "Phase 2: End to End Testing using Testing Agent",
-    "status": "completed"
+    "content": "End-to-end testing with Testing Agent",
+    "status": "in_progress"
   }
 ]

@@ -8,8 +8,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['"Instrument Serif"', 'serif'],
-        body: ['Barlow', 'sans-serif'],
+        heading: ['"Playfair Display"', 'serif'],
+        body: ['"DM Sans"', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

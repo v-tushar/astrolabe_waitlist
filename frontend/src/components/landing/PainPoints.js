@@ -30,9 +30,7 @@ export const PainPoints = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
+      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
       { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -43,12 +41,12 @@ export const PainPoints = () => {
     <section
       id="why"
       ref={sectionRef}
-      className={`reveal-section py-20 sm:py-24 lg:py-28 bg-black ${isVisible ? 'is-visible' : ''}`}
+      className={`reveal-section py-40 bg-black ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <div className="text-center mb-16">
           <span className="section-badge mb-4 inline-block">Why Astrolabe</span>
-          <h2 className="font-heading italic text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.02em] leading-tight">
+          <h2 className="font-heading font-bold italic text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.02em] leading-tight">
             Relocation is fragmented, stressful, and full of guesswork.
           </h2>
         </div>
@@ -63,12 +61,12 @@ export const PainPoints = () => {
                 className="glass-card liquid-glass p-6 sm:p-7"
               >
                 <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-[rgb(45,196,170)]" />
+                  <Icon size={20} className="text-[#4488ff]" />
                 </div>
-                <h3 className="font-heading italic text-xl text-white mb-2">
+                <h3 className="font-heading font-bold italic text-xl text-white mb-2">
                   {point.title}
                 </h3>
-                <p className="font-body text-sm text-white/60 leading-relaxed">
+                <p className="font-body text-sm text-white/55 leading-relaxed font-light">
                   {point.description}
                 </p>
               </div>
