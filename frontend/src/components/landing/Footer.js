@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export const Footer = () => {
   const sectionRef = useRef(null);
@@ -53,9 +54,9 @@ export const Footer = () => {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="font-heading font-bold italic text-xl text-white">Astrolabe</div>
             <div className="flex items-center gap-6">
-              <a href="#" className="font-body text-sm text-white/35 hover:text-white/60 transition-colors">Privacy</a>
-              <a href="#" className="font-body text-sm text-white/35 hover:text-white/60 transition-colors">Terms</a>
-              <a href="#" className="font-body text-sm text-white/35 hover:text-white/60 transition-colors">Contact</a>
+              <Link to="/privacy" className="font-body text-sm text-white/35 hover:text-white/60 transition-colors">Privacy</Link>
+              <Link to="/terms" className="font-body text-sm text-white/35 hover:text-white/60 transition-colors">Terms</Link>
+              <a href="mailto:tusharvantaram1@gmail.com" className="font-body text-sm text-white/35 hover:text-white/60 transition-colors">Contact</a>
             </div>
             <p className="font-body text-xs text-white/25">© 2025 Astrolabe. All rights reserved.</p>
           </div>
