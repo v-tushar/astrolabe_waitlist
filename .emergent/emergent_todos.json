@@ -1,34 +1,14 @@
 [
   {
-    "content": "Install three.js dependency",
+    "content": "Enhance Three.js Globe: atmosphere glow, land dot-matrix, star field, arc trails, better markers",
     "status": "completed"
   },
   {
-    "content": "Create Three.js Globe component with arcs, city markers, labels, mouse tilt",
+    "content": "Verify compilation and visual result of enhanced globe",
     "status": "completed"
   },
   {
-    "content": "Update Hero section to integrate Globe (right half desktop, behind on mobile)",
-    "status": "completed"
-  },
-  {
-    "content": "Typography overhaul: Playfair Display + DM Sans, remove Instrument Serif + Barlow",
-    "status": "completed"
-  },
-  {
-    "content": "Remove AI tells: no gradient text, no emoji badges, white + #4488ff only, py-40, blur max 8px",
-    "status": "completed"
-  },
-  {
-    "content": "Update all section components with new typography and style rules",
-    "status": "completed"
-  },
-  {
-    "content": "Verify compilation and visual result",
-    "status": "completed"
-  },
-  {
-    "content": "End-to-end testing with Testing Agent",
+    "content": "End-to-end testing to confirm forms/API untouched",
     "status": "completed"
   }
 ]
