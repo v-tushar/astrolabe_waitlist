@@ -260,7 +260,7 @@ body {
 }
 
 .faq-content.is-open {
-  max-height: 200px;
+  max-height: 400px;
 }
 
 .faq-content-inner {

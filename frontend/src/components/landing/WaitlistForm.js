@@ -59,7 +59,7 @@ export const WaitlistForm = () => {
         <div className="text-center mb-10">
           <span className="section-badge mb-4 inline-block">Get Early Access</span>
           <h2 className="font-heading font-bold italic text-3xl sm:text-4xl text-white tracking-[-0.02em] leading-tight mb-3">Be first to try Astrolabe</h2>
-          <p className="font-body text-base text-white/50 font-light">Join the waitlist and tell us where you want to move. Launching April 19th.</p>
+          <p className="font-body text-base text-white/50 font-light">Join the waitlist and tell us where you want to move. Be first when we launch.</p>
         </div>
 
         <div className="glass-card liquid-glass p-6 sm:p-8">
@@ -71,7 +71,7 @@ export const WaitlistForm = () => {
                 </svg>
               </div>
               <h3 className="font-heading font-bold italic text-2xl text-white mb-2">You're on the list!</h3>
-              <p className="font-body text-sm text-white/50 font-light">We'll notify you on April 19th.</p>
+              <p className="font-body text-sm text-white/50 font-light">We'll notify you as soon as we launch.</p>
             </div>
           ) : (
             <form data-testid="relocator-waitlist-form" onSubmit={handleSubmit} className="space-y-4">

@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react';
 const faqData = [
   { question: 'What is Astrolabe?', answer: 'Astrolabe is an all-in-one platform that simplifies international relocation — combining visa intelligence, market data, legal connections, and job opportunities in one place.' },
   { question: 'Who is it for?', answer: 'Anyone planning to move abroad — digital nomads, families, retirees, students, and professionals. Also for service providers who work with international movers.' },
-  { question: 'When are you launching?', answer: 'We are launching on April 19th, 2025. Join the waitlist to be first in.' },
+  { question: 'When are you launching?', answer: 'We are launching very soon. Join the waitlist to be first in.' },
   { question: 'What kinds of providers can join?', answer: 'Immigration lawyers, paralegals, real estate agents, relocation consultants, tax advisors, and any professional who works with people moving internationally.' },
   { question: 'Is Astrolabe available globally?', answer: 'Our initial launch covers 21 countries across Europe and Asia, with rapid expansion planned for Latin America, the Middle East, and beyond.' },
   { question: 'How do I join early?', answer: 'Fill out the waitlist form above. We will notify you on launch day with full access instructions.' },
