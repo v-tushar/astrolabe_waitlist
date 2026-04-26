@@ -13,6 +13,14 @@ export const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [counters, setCounters] = useState(STATS.map(() => 0));
   const [countStarted, setCountStarted] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 1024);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -70,12 +78,14 @@ export const Hero = () => {
       ref={heroRef}
       className="relative min-h-screen flex items-center overflow-hidden bg-black pt-20 pb-16"
     >
-      {/* Globe - mobile: behind content with reduced opacity */}
-      <div className="absolute inset-0 lg:hidden z-0 flex items-center justify-center opacity-40 scale-[0.7]">
-        <div className="w-full h-full">
-          <Globe />
+      {/* Globe - mobile: behind content with reduced opacity; desktop: right column */}
+      {!isDesktop && (
+        <div className="absolute inset-0 z-0 flex items-center justify-center opacity-40 scale-[0.7]">
+          <div className="w-full h-full">
+            <Globe />
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
@@ -149,9 +159,11 @@ export const Hero = () => {
           </div>
 
           {/* Right: Three.js Globe - desktop only */}
-          <div className="hidden lg:block flex-shrink-0 w-[520px] h-[520px] relative">
-            <Globe />
-          </div>
+          {isDesktop && (
+            <div className="flex-shrink-0 w-[520px] h-[520px] relative">
+              <Globe />
+            </div>
+          )}
         </div>
       </div>
     </section>
