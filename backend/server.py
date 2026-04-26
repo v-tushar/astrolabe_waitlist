@@ -152,6 +152,11 @@ async def create_waitlist_relocator(input: WaitlistRelocatorCreate):
     if input.timeline not in VALID_TIMELINES:
         raise HTTPException(status_code=400, detail=f"timeline must be one of: {', '.join(VALID_TIMELINES)}")
 
+    # Duplicate email check
+    existing = await db.waitlist_relocators.find_one({"email": input.email.strip().lower()})
+    if existing:
+        return {"ok": True, "message": "You're already on the waitlist! We'll notify you on April 19th."}
+
     doc = {
         "id": str(uuid.uuid4()),
         "full_name": input.full_name.strip(),
@@ -191,6 +196,11 @@ async def create_waitlist_provider(input: WaitlistProviderCreate):
     if not validate_email_format(input.email.strip()):
         raise HTTPException(status_code=400, detail="Invalid email format")
 
+    # Duplicate email check
+    existing = await db.waitlist_providers.find_one({"email": input.email.strip().lower()})
+    if existing:
+        return {"ok": True, "message": "You've already applied! We'll be in touch within 48 hours."}
+
     doc = {
         "id": str(uuid.uuid4()),
         "full_name": input.full_name.strip(),
@@ -224,6 +234,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.on_event("startup")
+async def create_indexes():
+    await db.waitlist_relocators.create_index("email", unique=True)
+    await db.waitlist_providers.create_index("email", unique=True)
+    logger.info("Unique email indexes ensured for waitlist collections")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
