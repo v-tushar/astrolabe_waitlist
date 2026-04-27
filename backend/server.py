@@ -1,7 +1,9 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo.errors import DuplicateKeyError
 import os
 import logging
 from pathlib import Path
@@ -26,8 +28,20 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    await db.waitlist_relocators.create_index("email", unique=True)
+    await db.waitlist_providers.create_index("email", unique=True)
+    logger.info("Unique email indexes ensured for waitlist collections")
+    yield
+    # Shutdown
+    client.close()
+
+
 # Create the main app
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -155,7 +169,7 @@ async def create_waitlist_relocator(input: WaitlistRelocatorCreate):
     # Duplicate email check
     existing = await db.waitlist_relocators.find_one({"email": input.email.strip().lower()})
     if existing:
-        return {"ok": True, "message": "You're already on the waitlist! We'll notify you on April 19th."}
+        return {"ok": True, "message": "You're already on the waitlist! We'll notify you when we launch."}
 
     doc = {
         "id": str(uuid.uuid4()),
@@ -171,11 +185,13 @@ async def create_waitlist_relocator(input: WaitlistRelocatorCreate):
 
     try:
         await db.waitlist_relocators.insert_one(doc)
+    except DuplicateKeyError:
+        return {"ok": True, "message": "You're already on the waitlist! We'll be in touch soon."}
     except Exception as e:
         logger.error(f"Failed to insert relocator: {e}")
         raise HTTPException(status_code=500, detail="Something went wrong. Please try again.")
 
-    return {"ok": True, "message": "You're on the list! We'll notify you on April 19th."}
+    return {"ok": True, "message": "You're on the list! We'll notify you when we launch."}
 
 
 @api_router.post("/waitlist/provider")
@@ -216,6 +232,8 @@ async def create_waitlist_provider(input: WaitlistProviderCreate):
 
     try:
         await db.waitlist_providers.insert_one(doc)
+    except DuplicateKeyError:
+        return {"ok": True, "message": "You've already applied! We'll be in touch within 48 hours."}
     except Exception as e:
         logger.error(f"Failed to insert provider: {e}")
         raise HTTPException(status_code=500, detail="Something went wrong. Please try again.")
@@ -234,13 +252,3 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-@app.on_event("startup")
-async def create_indexes():
-    await db.waitlist_relocators.create_index("email", unique=True)
-    await db.waitlist_providers.create_index("email", unique=True)
-    logger.info("Unique email indexes ensured for waitlist collections")
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()
